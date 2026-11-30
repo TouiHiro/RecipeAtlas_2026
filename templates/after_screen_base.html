@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <title></title>
     <meta name="description" content="">
+
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     {% block css %}
     {% endblock %}
@@ -15,14 +16,16 @@
     <div class="wrapper">
         <header>
             <div id="arrow">
-                <a href="{{ back_url|default:'#' }}">
+                <a href="{% url 'map:map' %}">
                     <span class="dli-arrow-left"></span>
                 </a>
             </div>
-            <h1 class="page_title">
-                {% block page_title %}
-                {% endblock %}
-            </h1>
+            {% block user_icon %}
+                <h1 class="page_title">
+                    {% block page_title %}
+                    {% endblock %}
+                </h1>
+            {% endblock %}
         </header>
         {% block content %}
         {% endblock %}

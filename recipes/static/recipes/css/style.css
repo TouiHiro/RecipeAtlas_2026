@@ -1,3 +1,5 @@
+@charset "UTF-8";
+
 .dli-arrow-left {
     display: inline-block;
     vertical-align: middle;
@@ -53,20 +55,23 @@
     font-size: 30px;
     color: rgb(167, 167, 167);
 }
-.img_centering{
+
+.img_centering {
     display: flex;
     justify-content: center;
     align-items: center;
 }
-#thumbnail_area{
+
+#thumbnail_area {
     width: 100%;
     height: 100%;
-    position:absolute;
+    position: absolute;
     inset: 0;
     overflow: hidden;
 
 }
-#thumbnail_img{
+
+#thumbnail_img {
     display: block;
     width: 100%;
     height: 100%;
@@ -74,19 +79,22 @@
     object-fit: cover;
 }
 
-.process_img_input{
+.process_img_input {
     overflow: hidden;
 }
-.process_img{
+
+.process_img {
     display: block;
     width: 100%;
     height: 100%;
     object-position: center;
     object-fit: cover;
 }
-#change_file_btn{
+
+#change_file_btn {
     position: absolute;
 }
+
 #empty_icon {
     width: 180px;
     height: 180px;
@@ -139,12 +147,15 @@
     height: 20vh;
 
 }
-.content_blocks input,textarea{
+
+.content_blocks input,
+textarea {
     font-size: 30px;
     padding: 10px;
-    
+
 }
-.content_blocks input{
+
+.content_blocks input {
     padding: 8px 10px;
     border: 1px solid #ccc;
     border-radius: 4px;
@@ -153,13 +164,15 @@
     height: 70px;
     margin-bottom: 30px;
 }
-#recipe_detail textarea ,
-.process_row textarea{
+
+#recipe_detail textarea,
+.process_row textarea {
     resize: none;
     width: 100%;
     height: 70%;
 }
-#recipe_detail textarea{
+
+#recipe_detail textarea {
     border-radius: 30px;
 
 }
@@ -173,7 +186,7 @@
     width: 90%;
     border-radius: 9999px;
     font-size: 45px;
-    border:none;
+    border: none;
 }
 
 #material_head {
@@ -182,12 +195,15 @@
     font-size: 14px;
     color: #333;
 }
-#material_head{
+
+#material_head {
     font-size: 25px;
 }
-#material_head p{
+
+#material_head p {
     margin: 0;
 }
+
 .search_wrapper {
     position: relative;
     width: 100%;
@@ -195,9 +211,10 @@
 
 .search_wrapper input {
     width: 100%;
-    margin-left: 0; 
+    margin-left: 0;
     margin-bottom: 0;
 }
+
 .ingredient_row {
     margin-bottom: 10px;
     display: grid;
@@ -212,35 +229,42 @@
     font-size: 30px;
     height: 70px;
 }
+
 .ingredient_row input[type="number"] {
     width: 100%;
     margin-left: 0;
     margin-bottom: 0;
 }
+
 .ingredient_container {
     position: relative;
 }
+
 /* .ingredient_search_input input{
     width: 60%;
 } */
-.process_row textarea{
+.process_row textarea {
     resize: none;
 }
 
-.process_img_area{
+.process_img_area {
     width: 80%;
-    height:500px;
+    height: 500px;
     background-color: aquamarine;
     overflow: hidden;
 }
-.process_img{
+
+.process_img {
     display: block;
     width: 100%;
     height: 100%;
-    max-width: none; /* 500px制限を解除 */
-    object-fit: cover; /* 比率を保ったまま枠いっぱいに表示 */
+    max-width: none;
+    /* 500px制限を解除 */
+    object-fit: cover;
+    /* 比率を保ったまま枠いっぱいに表示 */
     object-position: center;
 }
+
 .suggestions_box {
     position: absolute;
     top: 100%;
@@ -248,4 +272,93 @@
     right: 0;
     z-index: 50;
     background-color: #ffffff;
+}
+
+.tag_search_wrapper {
+    position: relative;
+}
+
+.tag_search_wrapper .suggestions_box {
+    position: absolute;
+    top: 100%;
+    left: 0%;
+    right: 0%;
+    z-index: 1000;
+}
+
+/* 以下レシピ詳細 */
+/* 以下レシピ詳細 */
+.detail_header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 16px;
+}
+
+#user_icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#user_icon img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.detail_header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 16px;
+}
+
+#user_icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+#user_icon .detail_user_img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.detail_username {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+#recipe_img_area {
+    width: 100%;
+    height: 40%;
+    /* position: absolute; */
+    /* inset: 0; */
+    overflow: hidden;
+}
+
+#recipe_img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-position: center;
+    object-fit: cover;
+}
+#detail_area{
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; */
+    gap: 16px;
+    width: 100%;
+    height: auto;
 }

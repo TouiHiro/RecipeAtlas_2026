@@ -1,0 +1,31 @@
+{% extends 'after_screen_base.html' %}
+{% load static %}
+{% with back_url="/recipe/list/" %}
+{% block css %}
+{% endblock %}
+
+{% block page_title %}
+{% endblock %}
+
+{% block content %}
+
+<main class="main_content">
+    <ul>
+        {% for recipe in recipes %}
+        <li class="list_row">
+            <a href="{% url 'recipe:recipe_detail' recipe.recipe_id %}">
+                {{ recipe.recipe_title }}
+            </a>
+            <p>
+                {{ recipe.recipe_detail }}
+            </p>
+            <img src="{{ recipe.recipe_img.url}}">
+        </li>
+        {% endfor %}
+    </ul>
+</main>
+
+{% endblock %}
+{% block footer %}
+{% endblock %}
+{% endwith %}

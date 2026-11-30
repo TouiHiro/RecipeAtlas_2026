@@ -1,7 +1,8 @@
 {% extends 'after_screen_base.html' %}
+{% load static %}
 {% with back_url="/recipe/list/" %}
 {% block css %}
-<link rel="stylesheet" href="../../static/recipes/css/style.css">
+<link rel="stylesheet" href="{% static 'recipes/css/style.css' %}">
 {% endblock %}
 {% block page_title %}
 レシピを投稿
@@ -18,7 +19,7 @@
         {% endif %}
         <div id="insert_thumbnail">
             <div id="empty_icon">
-                <img src="../../static/images/snack.png">
+                <img src="{% static 'images/snack.png' %}">
             </div>
             <p>
                 写真を追加してください
@@ -40,6 +41,11 @@
             画像を入れ替える
         </button>
         <div class="content_blocks">
+            {% if user.is_authenticated %}
+                <p>こんにちは{{ user.username }}</p>
+            {% else %}
+                <p>ログインしていません</p>
+            {% endif %}
             <h1>料理名</h1>
             {{ form.recipe_title }}
             <!-- <input type="text" name="recipe_title" required> -->
@@ -106,7 +112,21 @@
             </div>
             <button type="button" id="add_process_btn" class="add_button">手順を追加</button>
         </div>
-        <div></div>
+        <div class="content_blocks">
+            <div id="tags_container">
+                <h1>タグ</h1>
+                <div class="tag_search_wrapper">
+                    <input
+                        type="text"
+                        id="tag_input"
+                        name="tags_text"
+                        placeholder="半角スペース区切りで入力（例：秋の味覚 鶏肉 茄子）"
+                        autocomplete="off"
+                    >
+                    <div id="tag_suggestions" class="suggestions_box"></div>
+                </div>
+            </div>
+        </div>
     </form>
 </main>
 {% endblock %}
@@ -114,10 +134,11 @@
 <div class="footer_submit_area">
     <input type="submit" form="recipe_form" value="投稿" class="submit_button">
 </div>
-<script src="../../static/recipes/js/process.js"></script>
-<script src="../../static/recipes/js/ingredient_search.js"></script>
-<script src="../../static/recipes/js/ingredient_add.js"></script>
-<script src="../../static/recipes/js/Recipe_view.js"></script>
-<script src="../../static/recipes/js/process_view.js"></script>
+<script src="{% static 'recipes/js/process.js' %}"charset="utf-8"></script>
+<script src="{% static 'recipes/js/ingredient_search.js' %}"charset="utf-8"></script>
+<script src="{% static 'recipes/js/ingredient_add.js' %}"charset="utf-8"></script>
+<script src="{% static 'recipes/js/Recipe_view.js' %}"charset="utf-8"></script>
+<script src="{% static 'recipes/js/process_view.js' %}"charset="utf-8"></script>
+<script src="{% static 'recipes/js/tag_view.js' %}"charset="utf-8"></script>
 {% endblock %}
 {% endwith %}

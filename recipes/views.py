@@ -1,5 +1,6 @@
 from itertools import zip_longest
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -8,6 +9,7 @@ from .models import Ingredients, Map, Process, Recipe, RecipeIngredient, Tag, Us
 
 
 @transaction.atomic
+@login_required
 def recipe_form(request):
     regions = Map.objects.all()
     tags = Tag.objects.all()
@@ -15,12 +17,13 @@ def recipe_form(request):
     if request.method == "POST":
         title = (request.POST.get("recipe_title") or "").strip()
         detail = (request.POST.get("recipe_detail") or "").strip()
+        tag = (request.POST.get("tag[]") or "").strip()
         recipe_img = request.FILES.get("recipe_img")
         region_id = request.POST.get("region")
         region_instance = (
             get_object_or_404(Map, pk=region_id) if region_id else None
         )
-        tag_ids = request.POST.getlist("tag")
+        inputTags = request.POST.getlist("tag[]")
 
         ingredient_ids = request.POST.getlist("ingredient_id[]")
         ingredient_names = request.POST.getlist("ingredient_name[]")
@@ -28,7 +31,6 @@ def recipe_form(request):
 
         valid_ingredients = []
 
-        # 1. 食材のチェックだけを行う（ここでは Recipe を作らない）
         for ing_id, name, weight in zip_longest(
             ingredient_ids, ingredient_names, weights, fillvalue=""
         ):
@@ -89,22 +91,29 @@ def recipe_form(request):
 
             valid_ingredients.append((ingredient_instance, weight_val))
 
-        # 2. 全食材チェックを通過してから Recipe を 1 回だけ作成
-        test_user = User.objects.first()
         test_region = Map.objects.first()
 
+        # ManyToManyField の場合の紐づけ例
+        raw_tags_text = request.POST.get("tags_text") or ""
+        saved_tags = []
+
+        for part in raw_tags_text.split(" "):
+            clean_tag = part.lstrip("#").strip()
+            if not clean_tag:
+                continue
+            tag_obj, _ = Tag.objects.get_or_create(name=clean_tag)
+            if tag_obj not in saved_tags:
+                saved_tags.append(tag_obj)
+
         recipe = Recipe.objects.create(
-            user=test_user,
+            user=request.user,
             recipe_title=title,
             recipe_detail=detail,
             recipe_img=recipe_img,
             region=region_instance or test_region,
         )
+        recipe.tag.set(saved_tags)
 
-        if tag_ids:
-            recipe.tag.set(tag_ids)
-
-        # 3. 検証済みの食材を RecipeIngredient に保存
         for ingredient_instance, weight_val in valid_ingredients:
             RecipeIngredient.objects.create(
                 recipe=recipe,
@@ -112,7 +121,6 @@ def recipe_form(request):
                 weight=weight_val,
             )
 
-        # 4. Process の保存
         process_nums = request.POST.getlist("process_num[]")
         process_details = request.POST.getlist("process_detail[]")
 
@@ -141,6 +149,41 @@ def recipe_form(request):
     )
 
 
+def list_view(request):
+    recipes = Recipe.objects.all()
+    context = {
+        'recipes': recipes,
+    }
+    return render(request, 'recipes/recipe_list.html', context)
+
+
+def recipe_detail(request, recipe_id):
+    recipe = get_object_or_404(
+        Recipe.objects.prefetch_related("tag"), pk=recipe_id
+    )
+
+    return render(
+        request,
+        "recipes/recipe_detail.html",
+        {
+            "recipe": recipe,
+            "ingredients": recipe.recipe_ingredients.select_related("Ingredient"),
+            "process": recipe.process_recipe.order_by("process_num"),
+            "tags": recipe.tag.all(),
+        },
+    )
+
+
+def search_tags(request):
+    query = request.GET.get("q", "")
+    results = []
+    if query:
+        tags = Tag.objects.filter(name__icontains=query)[:5]
+        results = [{"id": tag.id, "name": tag.name} for tag in tags]
+
+    return JsonResponse({"results": results})
+
+
 def search_ingredients(request):
     query = request.GET.get("q", "")
     results = []
@@ -149,4 +192,3 @@ def search_ingredients(request):
         results = [{"id": ing.id, "name": ing.name} for ing in ingredients]
 
     return JsonResponse({"results": results})
-

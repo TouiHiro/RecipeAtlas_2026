@@ -4,10 +4,13 @@ from django.forms import inlineformset_factory
 
 
 class RecipeForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        self.user = kwargs.pop("user", None)
+        super().__init__(*args, **kwargs)
     class Meta:
         model = Recipe
+        
         # モデルのカラムと同じ名前で
-
         fields = [
             'user',
             'recipe_title',
@@ -19,7 +22,9 @@ class RecipeForm(forms.ModelForm):
 
         # id: name: でタグの属性を設定
         widgets = {
-            'tag': forms.CheckboxSelectMultiple(),
+            'tag': forms.TextInput(attrs={
+                'name' : 'tag[]',
+                }),
             'recipe_title' : forms.TextInput(attrs={
                 'name' : 'recipe_title',
                 'required': True

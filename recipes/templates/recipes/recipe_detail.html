@@ -1,0 +1,52 @@
+{% extends 'after_screen_base.html' %}
+{% load static %}
+{% with back_url="/recipe/list/" %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'recipes/css/style.css' %}">
+{% endblock %}
+{% block user_icon %}
+<div class="detail_header">
+    <div id="user_icon">
+        {% if recipe.user.user_icon %}
+        <img src="{{ recipe.user.user_icon.url }}" alt="{{ recipe.user.username }}" class="detail_user_img">
+        {% endif %}
+        <span class="detail_username">{{ recipe.user.username }}</span>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<main class="main_content">
+    <div id="detail_area">
+        <div id="recipe_img_area">
+            <img src="{{ recipe.recipe_img.url }}" id="recipe_img">
+        </div>
+        <div class="content_blocks">
+            <h1>
+                {{ recipe.recipe_title }}
+            </h1>
+            <p>
+                {{ recipe.recipe_detail }}
+            </p>
+        </div>
+        <div class="content_blocks">
+            <h1>
+                材料
+            </h1>
+            <ul>
+                {% for ingredient in ingredients %}
+                <li>
+                    <span class="ingredient_name">{{ ingredient.Ingredient.name }}</span>
+                    <span class="ingredient_amount">{{ ingredient.weight|floatformat:"-1" }}g</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</main>
+
+{% endblock %}
+{% block footer %}
+{% endblock %}
+{% endwith %}
